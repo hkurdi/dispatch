@@ -1,0 +1,18 @@
+{
+  "name": "dispatch",
+  "private": true,
+  "workspaces": ["cli", "server", "web"],
+  "scripts": {
+    "dev": "concurrently --names \"server,web\" --prefix-colors \"cyan,green\" \"bun run --cwd server dev\" \"bun run --cwd web dev\"",
+    "cli": "bun run --cwd cli start",
+    "build": "bun run --cwd web build",
+    "typecheck": "tsc --noEmit -p cli/tsconfig.json && tsc --noEmit -p server/tsconfig.json && tsc --noEmit -p web/tsconfig.json"
+  },
+  "devDependencies": {
+    "concurrently": "latest",
+    "typescript": "^5.6.0"
+  },
+  "engines": {
+    "bun": ">=1.0.0"
+  }
+}
